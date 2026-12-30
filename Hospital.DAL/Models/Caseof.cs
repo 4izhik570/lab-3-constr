@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Lab3_Layers.Models;
+namespace Hospital.DAL.Models;
 
 public partial class Caseof
 {

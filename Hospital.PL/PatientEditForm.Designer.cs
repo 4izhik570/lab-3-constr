@@ -1,4 +1,4 @@
-﻿namespace Lab3_Layers
+﻿namespace Hospital.PL
 {
     partial class PatientEditForm
     {
@@ -88,6 +88,7 @@
             // 
             // cmbStreet
             // 
+            cmbStreet.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbStreet.FormattingEnabled = true;
             cmbStreet.Location = new Point(23, 130);
             cmbStreet.Name = "cmbStreet";
@@ -250,7 +251,6 @@
             Controls.Add(txtSnils);
             Name = "PatientEditForm";
             Text = "PatientEditForm";
-            Load += PatientEditForm_Load;
             ResumeLayout(false);
             PerformLayout();
         }

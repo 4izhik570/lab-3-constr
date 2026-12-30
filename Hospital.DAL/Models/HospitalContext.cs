@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace Lab3_Layers.Models;
+namespace Hospital.DAL.Models;
 
 public partial class HospitalContext : DbContext
 {
@@ -48,11 +48,11 @@ public partial class HospitalContext : DbContext
     public virtual DbSet<Typecase> Typecases { get; set; }
 
     public virtual DbSet<Visitschedule> Visitschedules { get; set; }
-    public virtual DbSet<PatientSearchDto> SearchResults { get; set; }
+    //public virtual DbSet<PatientSearchDto> SearchResults { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=kozyrev;Username=postgres;Password=admin");
+        => optionsBuilder.UseNpgsql("Host=localhost;Port=5432;Database=kozyrevLabs;Username=postgres;Password=admin");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -403,7 +403,7 @@ public partial class HospitalContext : DbContext
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("fkvisitsched309075");
         });
-        modelBuilder.Entity<PatientSearchDto>().HasNoKey();
+        //modelBuilder.Entity<PatientSearchDto>().HasNoKey();
         OnModelCreatingPartial(modelBuilder);
     }
 

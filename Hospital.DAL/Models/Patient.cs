@@ -1,8 +1,8 @@
-﻿using Lab3_Layers.Models;
+﻿using Hospital.DAL.Models;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Lab3_Layers.Models;
+namespace Hospital.DAL.Models;
 
 [Table("patient", Schema = "public")]
 public partial class Patient
@@ -46,12 +46,9 @@ public partial class Patient
     [Column("flat_num")]
     [MaxLength(7)]
     public string? FlatNum { get; set; }
-    //[NotMapped]
-    //public string ShortInfo => $"{Fio} (СНИЛС: {Snils})";
 
     [ForeignKey("Streetid")]
     public virtual Street? Street { get; set; }
 
     public virtual ICollection<Visitschedule> Visitschedules { get; set; } = new List<Visitschedule>();
-    //public virtual ICollection<Caseof> Caseofs { get; set; } = new List<Caseof>();
 }
